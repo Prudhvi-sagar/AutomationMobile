@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+
+<!--
+    testng-parallel.xml
+    ═══════════════════
+    Runs CustomerTest and SellerTest in PARALLEL using separate threads.
+    Each test group injects a different 'role' parameter so that:
+      - Customer thread  → connects to emulator-5554 via Appium on port 4723
+      - Seller thread    → connects to emulator-5556 via Appium on port 4724
+
+    PRE-REQUISITE: Start TWO Appium servers before running:
+      Terminal 1: appium -port 4723
+      Terminal 2: appium -port 4724
+-->
+<suite name="MarketplaceParallelSuite" parallel="tests" thread-count="2" verbose="2">
+
+    <!-- ─── CUSTOMER TESTS ─────────────────────────────────────── -->
+    <test name="CustomerTests">
+        <parameter name="role" value="customer"/>
+        <classes>
+            <class name="com.automation.tests.customer.CustomerTest"/>
+        </classes>
+    </test>
+
+    <!-- ─── SELLER TESTS ──────────────────────────────────────── -->
+    <test name="SellerTests">
+        <parameter name="role" value="seller"/>
+        <classes>
+            <class name="com.automation.tests.seller.SellerTest"/>
+        </classes>
+    </test>
+
+</suite>
